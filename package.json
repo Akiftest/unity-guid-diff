@@ -1,0 +1,32 @@
+{
+  "name": "unity-guid-diff",
+  "version": "0.1.0",
+  "description": "Catch Unity references broken by a Git commit or the staged index, down to the scene and field.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "unity-guid-diff": "./cli.js"
+  },
+  "files": [
+    "cli.js",
+    "src"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Akiftest/unity-guid-diff.git"
+  },
+  "keywords": [
+    "unity",
+    "git",
+    "guid",
+    "prefab",
+    "pre-commit"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node cli.js --demo"
+  }
+}

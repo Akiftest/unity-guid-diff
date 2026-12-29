@@ -1,0 +1,39 @@
+name: Tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: 22
+          - os: windows-latest
+            node: 24
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: node --test
+      - run: node cli.js --demo
+      - name: Create a small independent Unity repository
+        shell: bash
+        run: |
+          mkdir -p tiny/Assets
+          git -C tiny init -q -b main
+          printf 'class Beacon {}\n' > tiny/Assets/Beacon.cs
+          printf 'guid: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n' > tiny/Assets/Beacon.cs.meta
+          git -C tiny add Assets
+          git -C tiny -c user.name=Test -c user.email=test@example.invalid commit -qm "Fixture"
+      - uses: ./
+        with:
+          project: tiny
+          base: HEAD
+          strict: 'true'
